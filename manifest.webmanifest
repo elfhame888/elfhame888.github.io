@@ -5,5 +5,5 @@
   "display": "standalone",
   "background_color": "#050b16",
   "theme_color": "#050b16",
-  "description": "Persönlicher, lokal arbeitender J.A.R.V.I.S.-Prototyp."
+  "description": "Persönlicher lokaler J.A.R.V.I.S.-Assistent mit lokalem Sprachmodell."
 }
