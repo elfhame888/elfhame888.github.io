@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050b16">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="J.A.R.V.I.S.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>J.A.R.V.I.S. – Stark Interface</title>
+<style>
+:root{color-scheme:dark;--cyan:#69e8ff;--blue:#278cff;--muted:#7795ad;--line:rgba(105,232,255,.23)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 27%,#102d48 0,#081523 38%,#030711 78%);color:#eafaff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(105,232,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(105,232,255,.035) 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(to bottom,black,transparent 90%)}
+main{width:min(100%,600px);margin:auto;padding:calc(env(safe-area-inset-top) + 18px) 17px calc(env(safe-area-inset-bottom) + 22px);position:relative}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:14px}.brand{font-size:13px;letter-spacing:.28em;color:var(--cyan);font-weight:700}.sub{font-size:9px;letter-spacing:.17em;color:var(--muted);margin-top:5px}.status{font-size:9px;color:#8effc0;letter-spacing:.12em}.status:before{content:"";display:inline-block;width:6px;height:6px;background:#67ffad;border-radius:50%;margin-right:7px;box-shadow:0 0 10px #67ffad}
+.clock{text-align:center;margin:19px 0 0;font-size:13px;letter-spacing:.18em;color:#9bbbd0}.core-wrap{height:210px;display:grid;place-items:center;position:relative}.core{width:150px;height:150px;border-radius:50%;position:relative;display:grid;place-items:center;filter:drop-shadow(0 0 18px rgba(39,180,255,.35))}.core:before,.core:after{content:"";position:absolute;border-radius:50%;inset:0;border:1px solid rgba(105,232,255,.7);box-shadow:0 0 20px rgba(39,140,255,.2),inset 0 0 22px rgba(39,140,255,.15)}.core:before{inset:9px;border-style:dashed;animation:spin 24s linear infinite}.core:after{inset:23px;border-color:rgba(105,232,255,.4);animation:spin 16s linear infinite reverse}.arc{position:absolute;inset:-12px;border:2px solid transparent;border-top-color:var(--cyan);border-bottom-color:rgba(39,140,255,.5);border-radius:50%;animation:spin 8s linear infinite}.reactor{width:76px;height:76px;border-radius:50%;background:radial-gradient(circle,#fff 0,#a8f4ff 8%,#37cfff 24%,#1265c5 52%,rgba(0,30,80,.2) 72%);box-shadow:0 0 18px #42dfff,0 0 48px rgba(39,140,255,.8);animation:pulse 3s ease-in-out infinite}@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{50%{transform:scale(1.07);filter:brightness(1.3)}}
+.tag{text-align:center;color:var(--cyan);font-size:9px;letter-spacing:.22em}.greeting{text-align:center;margin:17px 0}.greeting h1{font-size:22px;font-weight:400;letter-spacing:.1em;margin:0 0 7px}.greeting p{color:var(--muted);font-size:12px;margin:0}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:17px 0}.metric{border:1px solid var(--line);background:rgba(8,26,43,.62);padding:11px 6px;border-radius:9px;text-align:center}.metric b{display:block;color:var(--cyan);font-size:12px;font-weight:600}.metric span{display:block;color:var(--muted);font-size:8px;letter-spacing:.12em;margin-top:5px}
+.panel{border:1px solid var(--line);border-radius:12px;background:rgba(4,16,29,.84);overflow:hidden}.panel-head{padding:12px 13px;border-bottom:1px solid var(--line);font-size:9px;letter-spacing:.2em;color:var(--cyan);display:flex;justify-content:space-between}.messages{height:230px;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:9px}.msg{font-size:13px;line-height:1.5;padding:9px 11px;border-radius:8px;max-width:92%;white-space:pre-wrap}.bot{align-self:flex-start;background:rgba(31,111,160,.17);border:1px solid rgba(105,232,255,.15);color:#d9f7ff}.user{align-self:flex-end;background:rgba(39,140,255,.2);border:1px solid rgba(39,140,255,.35)}
+.composer{display:flex;gap:7px;padding:9px;border-top:1px solid var(--line)}input{min-width:0;flex:1;background:#071321;border:1px solid var(--line);border-radius:8px;color:white;padding:12px;font-size:14px;outline:none}button{border:1px solid rgba(105,232,255,.45);background:rgba(25,112,164,.22);color:var(--cyan);border-radius:8px;padding:10px 12px;font-size:11px}button:active{background:rgba(39,140,255,.4)}.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:11px}.quick button{min-height:42px;letter-spacing:.04em}.tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.tool{border:1px solid var(--line);border-radius:10px;padding:11px;background:rgba(4,16,29,.72)}.tool h2{font-size:9px;letter-spacing:.16em;color:var(--cyan);margin:0 0 8px}.tool p{font-size:11px;color:var(--muted);margin:0 0 8px;line-height:1.4}.tool button{width:100%}.note-list{font-size:11px;color:#c7e9f4;max-height:85px;overflow:auto;margin:7px 0 0;padding-left:17px}.settings{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:11px;background:rgba(4,16,29,.72)}.settings label{font-size:10px;color:var(--muted);display:block;margin-bottom:7px}.settings select{width:100%;padding:10px;border:1px solid var(--line);border-radius:7px;background:#071321;color:#eafaff}.footer{text-align:center;color:#56758d;font-size:9px;letter-spacing:.12em;margin-top:17px}
+</style>
+</head>
+<body><main>
+<header><div><div class="brand">STARK INDUSTRIES</div><div class="sub">PERSONAL INTELLIGENCE INTERFACE</div></div><div class="status">LOCAL SYSTEM ONLINE</div></header>
+<div class="clock" id="clock">--:--:--</div><div class="core-wrap"><div class="core"><div class="arc"></div><div class="reactor"></div></div></div>
+<div class="tag">J.A.R.V.I.S. · PROTOTYPE 02</div>
+<section class="greeting"><h1>Guten Abend, Miss Stark.</h1><p>Lokale Systeme betriebsbereit. Ich höre zu.</p></section>
+<div class="metrics"><div class="metric"><b id="date">--.--.----</b><span>DATUM</span></div><div class="metric"><b>OFFLINE</b><span>KI-STATUS</span></div><div class="metric"><b id="noteCount">0</b><span>GESPEICHERTE NOTIZEN</span></div></div>
+<section class="panel"><div class="panel-head"><span>KOMMUNIKATIONSKANAL</span><span id="voiceState">TEXT / SPRACHE</span></div>
+<div class="messages" id="messages"><div class="msg bot">Guten Abend, Miss Stark. J.A.R.V.I.S. ist einsatzbereit. Ich kann Uhrzeit und Datum nennen, Notizen lokal speichern und Ihnen per Sprache antworten. Eine vollwertige Online-KI ist in dieser kostenfreien Version bewusst nicht eingebunden.</div></div>
+<form class="composer" id="form"><input id="prompt" autocomplete="off" placeholder="Befehl eingeben …" aria-label="Befehl eingeben"><button type="submit">SENDEN</button></form></section>
+<div class="quick"><button data-cmd="Wie spät ist es?">ZEIT ABFRAGEN</button><button data-cmd="Welches Datum ist heute?">DATUM ABFRAGEN</button><button data-cmd="Welche Befehle gibt es?">BEFEHLSÜBERSICHT</button><button id="voice">SPRACHEINGABE</button></div>
+<div class="tools">
+<section class="tool"><h2>GEDÄCHTNIS</h2><p>Notizen werden nur auf diesem Gerät im Browser gespeichert.</p><button id="showNotes">NOTIZEN ANZEIGEN</button><ul class="note-list" id="notes"></ul></section>
+<section class="tool"><h2>STIMME</h2><p>Verwendet verfügbare Stimmen Ihres iPhones.</p><button id="testVoice">STIMME TESTEN</button></section>
+</div>
+<div class="settings"><label for="voiceSelect">Sprachausgabe-Stimme (verfügbare iOS-Stimmen)</label><select id="voiceSelect"><option value="">Systemstandard</option></select></div>
+<div class="footer">J.A.R.V.I.S. · PRIVATE LOCAL PROTOTYPE · V0.2</div>
+</main>
+<script>
+const $=s=>document.querySelector(s), storageKey='jarvis_miss_stark_notes_v1';
+function tick(){let d=new Date();$('#clock').textContent=d.toLocaleTimeString('de-DE');$('#date').textContent=d.toLocaleDateString('de-DE');}tick();setInterval(tick,1000);
+function getNotes(){try{return JSON.parse(localStorage.getItem(storageKey)||'[]')}catch{return []}}
+function saveNotes(n){localStorage.setItem(storageKey,JSON.stringify(n));$('#noteCount').textContent=n.length}
+function drawNotes(){let n=getNotes();$('#noteCount').textContent=n.length;$('#notes').replaceChildren();n.slice(-6).reverse().forEach(x=>{let li=document.createElement('li');li.textContent=x;$('#notes').append(li)})}drawNotes();
+function speak(t){if(!('speechSynthesis'in window))return;speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='de-DE';u.rate=.91;u.pitch=.94;let v=speechSynthesis.getVoices();let chosen=$('#voiceSelect').value;if(chosen){let voice=v.find(x=>x.name===chosen);if(voice)u.voice=voice;}else{let german=v.find(x=>x.lang.toLowerCase().startsWith('de'));if(german)u.voice=german;}speechSynthesis.speak(u)}
+function add(t,who){let el=document.createElement('div');el.className='msg '+who;el.textContent=t;$('#messages').append(el);$('#messages').scrollTop=$('#messages').scrollHeight}
+function answer(q){let s=q.toLowerCase().trim(),a;
+if(/(wie spät|uhrzeit|wie viel uhr)/.test(s))a='Miss Stark, es ist '+new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr.';
+else if(/(datum|welcher tag|heute für ein tag)/.test(s))a='Miss Stark, heute ist '+new Date().toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'.';
+else if(/^(merke dir|notiere|speichere notiz|merk dir)\s+/i.test(q)){let note=q.replace(/^(merke dir|notiere|speichere notiz|merk dir)\s+/i,'').trim();if(note){let n=getNotes();n.push(note);saveNotes(n);drawNotes();a='Selbstverständlich, Miss Stark. Ich habe die Notiz lokal auf diesem iPhone gespeichert.'}else a='Was genau soll ich notieren, Miss Stark?';}
+else if(/(zeige|zeig).*(notiz|gedächtnis)/.test(s)){drawNotes();let n=getNotes();a=n.length?'Ihre gespeicherten Notizen, Miss Stark:\n'+n.map((x,i)=>(i+1)+'. '+x).join('\n'):'Derzeit sind keine Notizen gespeichert, Miss Stark.';}
+else if(/(lösche|vergiss).*(notiz|gedächtnis|alles)/.test(s)){localStorage.removeItem(storageKey);drawNotes();a='Die lokalen Notizen wurden gelöscht, Miss Stark.';}
+else if(/(hilfe|befehle|was kannst)/.test(s))a='Gern, Miss Stark. Folgende Befehle stehen bereit:\n• „Wie spät ist es?“\n• „Welches Datum ist heute?“\n• „Merke dir …“\n• „Zeige meine Notizen“\n• „Lösche alle Notizen“\n\nWeitere Fähigkeiten können wir ergänzen. Eine echte generative KI ist nicht Bestandteil dieser vollständig kostenfreien Offline-Version.';
+else if(/(hallo|guten morgen|guten abend)/.test(s))a='Guten Tag, Miss Stark. Ich hoffe, Sie haben einen produktiven Tag vor sich. Was kann ich für Sie erledigen?';
+else a='Ich habe Ihre Anfrage registriert, Miss Stark. Diese Funktion ist in meiner aktuellen Offline-Version noch nicht implementiert. Ich werde Ihnen keine Fähigkeit vortäuschen, über die ich nicht verfüge.';
+add(a,'bot');speak(a)}
+$('#form').addEventListener('submit',e=>{e.preventDefault();let q=$('#prompt').value.trim();if(!q)return;add(q,'user');$('#prompt').value='';answer(q)});
+document.querySelectorAll('[data-cmd]').forEach(b=>b.addEventListener('click',()=>{add(b.dataset.cmd,'user');answer(b.dataset.cmd)}));
+$('#showNotes').addEventListener('click',()=>{drawNotes();let n=getNotes();let a=n.length?'Ihre gespeicherten Notizen:\n'+n.map((x,i)=>(i+1)+'. '+x).join('\n'):'Es sind noch keine Notizen gespeichert, Miss Stark.';add(a,'bot');speak(a)});
+$('#testVoice').addEventListener('click',()=>speak('Guten Abend, Miss Stark. Die Sprachsynthese ist einsatzbereit.'));
+$('#voice').addEventListener('click',()=>{let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){let m='Miss Stark, die iPhone-Spracherkennung ist in diesem Browser möglicherweise nicht verfügbar. Bitte verwenden Sie die Diktierfunktion der iPhone-Tastatur oder geben Sie Ihren Befehl ein.';add(m,'bot');speak(m);return;}let r=new SR();r.lang='de-DE';r.interimResults=false;r.onresult=e=>{let q=e.results[0][0].transcript;add(q,'user');answer(q)};r.onerror=()=>add('Die Spracheingabe konnte nicht gestartet werden. Bitte prüfen Sie die Mikrofonberechtigung.','bot');r.start()});
+function loadVoices(){let vs=speechSynthesis.getVoices();let sel=$('#voiceSelect'),old=sel.value;sel.innerHTML='<option value="">Systemstandard</option>';vs.filter(v=>v.lang.toLowerCase().startsWith('de')||v.lang.toLowerCase().startsWith('en-gb')).forEach(v=>{let o=document.createElement('option');o.value=v.name;o.textContent=v.name+' ('+v.lang+')';sel.append(o)});if(old)sel.value=old}
+if('speechSynthesis'in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>

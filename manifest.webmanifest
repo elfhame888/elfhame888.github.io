@@ -1,0 +1,9 @@
+{
+  "name": "J.A.R.V.I.S. – Stark Interface",
+  "short_name": "J.A.R.V.I.S.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#050b16",
+  "theme_color": "#050b16",
+  "description": "Persönlicher, lokal arbeitender J.A.R.V.I.S.-Prototyp."
+}
