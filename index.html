@@ -38,7 +38,7 @@ header{display:flex;justify-content:space-between;align-items:center;border-bott
 <section class="tool"><h2>STIMME</h2><p>Verwendet verfügbare Stimmen Ihres iPhones.</p><button id="testVoice">STIMME TESTEN</button></section>
 </div>
 <div class="settings"><label for="voiceSelect">Sprachausgabe-Stimme (verfügbare iOS-Stimmen)</label><select id="voiceSelect"><option value="">Systemstandard</option></select></div>
-<div class="footer">J.A.R.V.I.S. · PRIVATE LOCAL PROTOTYPE · V0.2</div>
+<div class="footer">J.A.R.V.I.S. · PRIVATE LOCAL PROTOTYPE · V0.3</div>
 </main>
 <script>
 const $=s=>document.querySelector(s), storageKey='jarvis_miss_stark_notes_v1';
@@ -51,7 +51,7 @@ function add(t,who){let el=document.createElement('div');el.className='msg '+who
 function answer(q){let s=q.toLowerCase().trim(),a;
 if(/(wie spät|uhrzeit|wie viel uhr)/.test(s))a='Miss Stark, es ist '+new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr.';
 else if(/(datum|welcher tag|heute für ein tag)/.test(s))a='Miss Stark, heute ist '+new Date().toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'.';
-else if(/^(merke dir|notiere|speichere notiz|merk dir)\s+/i.test(q)){let note=q.replace(/^(merke dir|notiere|speichere notiz|merk dir)\s+/i,'').trim();if(note){let n=getNotes();n.push(note);saveNotes(n);drawNotes();a='Selbstverständlich, Miss Stark. Ich habe die Notiz lokal auf diesem iPhone gespeichert.'}else a='Was genau soll ich notieren, Miss Stark?';}
+else if(/^(merke dir|notiere|speichere notiz|merk dir)\s*:?\s*/i.test(q)){let note=q.replace(/^(merke dir|notiere|speichere notiz|merk dir)\s*:?\s*/i,'').trim();if(note){let n=getNotes();n.push(note);saveNotes(n);drawNotes();a='Selbstverständlich, Miss Stark. Ich habe die Notiz lokal auf diesem iPhone gespeichert.'}else a='Was genau soll ich notieren, Miss Stark?';}
 else if(/(zeige|zeig).*(notiz|gedächtnis)/.test(s)){drawNotes();let n=getNotes();a=n.length?'Ihre gespeicherten Notizen, Miss Stark:\n'+n.map((x,i)=>(i+1)+'. '+x).join('\n'):'Derzeit sind keine Notizen gespeichert, Miss Stark.';}
 else if(/(lösche|vergiss).*(notiz|gedächtnis|alles)/.test(s)){localStorage.removeItem(storageKey);drawNotes();a='Die lokalen Notizen wurden gelöscht, Miss Stark.';}
 else if(/(hilfe|befehle|was kannst)/.test(s))a='Gern, Miss Stark. Folgende Befehle stehen bereit:\n• „Wie spät ist es?“\n• „Welches Datum ist heute?“\n• „Merke dir …“\n• „Zeige meine Notizen“\n• „Lösche alle Notizen“\n\nWeitere Fähigkeiten können wir ergänzen. Eine echte generative KI ist nicht Bestandteil dieser vollständig kostenfreien Offline-Version.';
