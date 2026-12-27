@@ -22,8 +22,13 @@ INSTALLATION AUF DEM IPHONE
 3. Öffnen Sie J.A.R.V.I.S. über das neue Symbol.
 4. Laden Sie das Sprachmodell über „KI testen & laden“. Beim ersten Mal ist WLAN empfehlenswert.
 
-FEHLERSUCHE
-Wenn das lokale Modell nicht startet, prüfen Sie Safari/iOS, freien Gerätespeicher und die Internetverbindung. „Object has already been disposed“ deutet auf eine bereits beendete Modell- oder WebGPU-Ressource hin. J.A.R.V.I.S. sperrt Modellanfragen gegen Überschneidungen und setzt die Sitzung nach einem solchen Fehler kontrolliert zurück. Laden Sie das Modell danach erneut. Ein Browser- oder Gerätefehler kann dadurch nicht in jedem Fall verhindert werden.
+IPHONE / WEBGPU
+Safari unterstützt WebGPU ab iOS 26. Ein iPhone 14 mit iOS 27.2.1 erfüllt damit die grundlegende Browser-Voraussetzung. Das bestätigt nicht, dass Modell-Download und Inferenz auf jedem Gerät stabil laufen: Safari kann Grafikressourcen oder Tabs bei Speicher- und GPU-Problemen beenden. J.A.R.V.I.S. prüft beim Modellstart, ob Safari einen WebGPU-Adapter und ein Gerät bereitstellt, und die erste Antwort prüft danach die echte Inferenz.
+
+„OBJECT HAS ALREADY BEEN DISPOSED“
+Der passende Upstream-Fehler wurde in WebLLM 0.2.83/0.2.84 mit einem Shape-Cache eingeführt, der eine noch verwendete TVM-Ressource beim Entfernen freigeben konnte. Die Ursache wurde im Apache-TVM-Web-Runtime behoben. Dieses Projekt pinnt WebLLM auf 0.2.89, das Runtime 0.28.0-dev2 einbindet. Zusätzlich begrenzt J.A.R.V.I.S. Kontextlänge und Antwortgröße, blockiert parallele Modellaktionen und setzt bei einem Laufzeitfehler die Engine zurück. Wenn Safari selbst den GPU-Prozess beendet hat, muss Safari gegebenenfalls vollständig geschlossen und erneut geöffnet werden.
+
+Wenn das lokale Modell nicht startet, prüfen Sie freien Gerätespeicher und Internetverbindung. Auch mit dem Upstream-Fix ist eine absolute Stabilitätsgarantie für iOS-Geräte nicht möglich.
 
 DATEIEN
 - index.html: Oberfläche und Funktionen

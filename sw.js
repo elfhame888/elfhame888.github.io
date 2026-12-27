@@ -1,4 +1,4 @@
-const CACHE='jarvis-stark-v7';
+const CACHE='jarvis-stark-v8';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',event=>{
   self.skipWaiting();
