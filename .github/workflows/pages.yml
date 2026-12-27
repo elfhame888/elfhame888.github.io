@@ -25,6 +25,7 @@ jobs:
       - run: node --check jarvis-core.js
       - run: node --check sw.js
       - run: node --test tests/phase2-1.test.mjs
+      - run: node --test tests/phase2-3-lifecycle.test.mjs
 
   deploy:
     needs: check

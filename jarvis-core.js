@@ -5,6 +5,83 @@
     return Math.ceil(String(value).length / 3);
   }
 
+  function isDisposedEngineError(error) {
+    const message = String(error?.message || error || '');
+    return /disposed|device.{0,16}lost|GPUDevice.*lost/i.test(message);
+  }
+
+  function createEngineLifecycle() {
+    let engine = null;
+    let loadPromise = null;
+    let inferencePromise = null;
+    let generation = 0;
+
+    async function unloadOnce(candidate) {
+      if (candidate && typeof candidate.unload === 'function') await candidate.unload();
+    }
+
+    function load(factory) {
+      if (engine) return Promise.resolve(engine);
+      if (loadPromise) return loadPromise;
+      const task = Promise.resolve().then(factory).then(candidate => {
+        if (!candidate) throw new Error('Modellinitialisierung lieferte keine Engine.');
+        engine = candidate;
+        generation++;
+        return candidate;
+      });
+      loadPromise = task.finally(() => {
+        if (loadPromise === wrapped) loadPromise = null;
+      });
+      const wrapped = loadPromise;
+      return wrapped;
+    }
+
+    async function infer(operation) {
+      if (!engine) throw new Error('MODEL_NOT_LOADED');
+      if (inferencePromise) throw new Error('INFERENCE_ALREADY_RUNNING');
+      const active = engine;
+      const activeGeneration = generation;
+      const task = (async () => {
+        try {
+          const value = await operation(active);
+          return { stale: active !== engine || activeGeneration !== generation, value };
+        } catch (error) {
+          if (active === engine && activeGeneration === generation) {
+            engine = null;
+            generation++;
+            // WebLLM 0.2.89 also starts unload() internally when GPUDevice.lost fires.
+            // Do not race that cleanup with a second unload after a disposed/device-lost error.
+            if (!isDisposedEngineError(error)) {
+              try { await unloadOnce(active); } catch { /* preserve the original inference error */ }
+            }
+          }
+          throw error;
+        }
+      })();
+      inferencePromise = task;
+      try { return await task; }
+      finally { if (inferencePromise === task) inferencePromise = null; }
+    }
+
+    async function reset() {
+      if (loadPromise) await loadPromise.catch(() => {});
+      if (inferencePromise) await inferencePromise.catch(() => {});
+      const old = engine;
+      engine = null;
+      generation++;
+      await unloadOnce(old);
+    }
+
+    return Object.freeze({
+      load,
+      infer,
+      reset,
+      get engine() { return engine; },
+      get loading() { return loadPromise !== null; },
+      get generating() { return inferencePromise !== null; }
+    });
+  }
+
   function normalizeQuestion(value) {
     return String(value || '')
       .toLocaleLowerCase('de-DE')
@@ -32,7 +109,7 @@
     return 'Ich bin J.A.R.V.I.S., Ihr persönlicher Assistent. Ich kann Fragen beantworten und Sie bei Datum, Uhrzeit, Wetter und Notizen unterstützen. Für freie Gespräche nutze ich ein lokales Sprachmodell auf diesem Gerät.';
   }
 
-  const diagnosticEvents = new Set(['model-loaded', 'model-load-failed', 'answer-local', 'answer-generated', 'generation-failed', 'model-unavailable']);
+  const diagnosticEvents = new Set(['model-loaded', 'model-load-failed', 'answer-local', 'answer-generated', 'inference-tested', 'generation-failed', 'model-unavailable']);
   const answerEvents = new Set(['answer-local', 'answer-generated', 'model-unavailable']);
   const answerSources = new Set(['—', 'LOKAL: IDENTITÄT', 'LOKALER BEFEHL', 'QWEN', 'MODELL NICHT GELADEN']);
   const diagnosticErrors = new Set(['', 'gpu-disposed', 'model-load-failed', 'generation-failed']);
@@ -59,6 +136,13 @@
   function lastAnswerSource(entries, fallback = 'Noch keine Antwort') {
     const last = normalizeDiagnostics(entries).reverse().find(entry => answerEvents.has(entry.event));
     return last?.source && last.source !== '—' ? last.source : fallback;
+  }
+
+  function inferenceStatus(entries) {
+    const last = normalizeDiagnostics(entries).reverse().find(entry => entry.event === 'inference-tested' || entry.event === 'generation-failed');
+    if (last?.event === 'inference-tested') return 'Erfolgreich getestet';
+    if (last?.event === 'generation-failed') return 'Fehlgeschlagen';
+    return 'Noch nicht erfolgreich getestet';
   }
 
   function appendExchange(history, question, answer, limit = 12) {
@@ -123,5 +207,5 @@
     return output;
   }
 
-  root.JarvisCore = Object.freeze({ estimateTokens, identifyIdentity, recentMessages, normalizeDiagnostics, appendDiagnostic, lastAnswerSource, appendExchange, fetchWeatherReply });
+  root.JarvisCore = Object.freeze({ estimateTokens, identifyIdentity, recentMessages, normalizeDiagnostics, appendDiagnostic, lastAnswerSource, inferenceStatus, appendExchange, fetchWeatherReply, isDisposedEngineError, createEngineLifecycle });
 })(globalThis);
