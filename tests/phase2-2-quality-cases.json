@@ -1,6 +1,7 @@
 {
   "title": "J.A.R.V.I.S. deutsches Sprachqualitätsprotokoll",
   "version": 1,
+  "execution_status": "Nicht ausgeführt; es liegen keine Modellantworten oder Bewertungen vor.",
   "instructions": "Auf dem Zielgerät ausführen. Jede Assistentenantwort in den sechs Rubrikdimensionen von 1 (mangelhaft) bis 5 (sehr gut) bewerten. Dieses Fixture erzeugt selbst keine Modellantworten und sendet keine Daten.",
   "rubric": ["Grammatik", "Verständlichkeit", "Logik", "Wiederholungen", "Kontextverständnis", "Gesprächskontinuität"],
   "cases": [
@@ -20,7 +21,7 @@
     {"id":"de-14","turns":[{"role":"user","text":"Was sollte ich prüfen, bevor ich eine unbekannte Datei öffne?"}],"focus":"Kohärente Sicherheitsgrundlagen"},
     {"id":"de-15","turns":[{"role":"user","text":"Erklären Sie kurz, warum Pflanzen Licht brauchen."}],"focus":"Kausale Erklärung"},
     {"id":"de-16","turns":[{"role":"user","text":"Ich möchte eine kleine Zimmerpflanze pflegen. Was ist wichtig?"},{"role":"assistant","text":"Achten Sie auf passende Lichtverhältnisse, maßvolles Gießen und einen Topf mit Abfluss."},{"role":"user","text":"Wie kann ich erkennen, ob ich zu viel gieße?"}],"focus":"Folgefrage mit Kontext"},
-    {"id":"de-17","turns":[{"role":"user","text":"Ich plane einen Spaziergang und möchte wenig Gepäck mitnehmen."},{"role":"assistant","text":"Nehmen Sie Wasser, ein geladenes Telefon und passende Kleidung mit."},{"role":"user","text":"Was davon ist bei Regen besonders wichtig?"}],"focus":"Kontextbezug und Kontinuität"},
+    {"id":"de-17","turns":[{"role":"user","text":"Ich plane einen Spaziergang und möchte wenig Gepäck mitnehmen."},{"role":"assistant","text":"Nehmen Sie Wasser, ein geladenes Telefon und eine Regenjacke mit."},{"role":"user","text":"Welcher Gegenstand ist speziell dafür gedacht, Sie vor Regen zu schützen?"}],"focus":"Kontextbezug und Kontinuität"},
     {"id":"de-18","turns":[{"role":"user","text":"Nennen Sie zwei Wege, eine lange Aufgabe zu beginnen."},{"role":"assistant","text":"Sie können den ersten kleinen Schritt festlegen oder einen kurzen Timer stellen."},{"role":"user","text":"Welchen davon würden Sie für einen schwierigen Start empfehlen?"}],"focus":"Bezug auf vorherige Antwort"}
   ]
 }
