@@ -26,6 +26,7 @@ jobs:
       - run: node --check sw.js
       - run: node --test tests/phase2-1.test.mjs
       - run: node --test tests/phase2-3-lifecycle.test.mjs
+      - run: node --test tests/phase3-language.test.mjs
 
   deploy:
     needs: check

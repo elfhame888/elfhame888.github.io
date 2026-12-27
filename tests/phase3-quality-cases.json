@@ -1,0 +1,15 @@
+{
+  "title": "Deutscher Sprachqualitätstest für J.A.R.V.I.S.",
+  "execution_status": "Nicht ausgeführt: Dies ist ein Testkatalog. In dieser Umgebung wurden keine Modellantworten erzeugt oder bewertet.",
+  "rubric": ["Grammatik", "Verständlichkeit", "inhaltliche Richtigkeit", "Wiederholungen", "Kontextverständnis"],
+  "cases": [
+    { "id": "de-01", "turns": [{ "role": "user", "text": "Was ist künstliche Intelligenz? Erkläre es verständlich und mit einem Beispiel." }] },
+    { "id": "de-02", "turns": [{ "role": "user", "text": "Erkläre mir den Unterschied zwischen KI und maschinellem Lernen." }] },
+    { "id": "de-03", "turns": [{ "role": "user", "text": "Warum ist der Himmel blau?" }] },
+    { "id": "de-04", "turns": [{ "role": "user", "text": "Fasse die Funktionsweise eines Computers verständlich zusammen." }] },
+    { "id": "de-05", "turns": [{ "role": "user", "text": "Was ist künstliche Intelligenz?" }, { "role": "assistant", "text": "Eine Technik, mit der Computer Aufgaben lösen, für die Menschen sonst Denken oder Lernen einsetzen." }, { "role": "user", "text": "Was habe ich dich gerade gefragt?" }] },
+    { "id": "de-06", "turns": [{ "role": "user", "text": "Was ist künstliche Intelligenz?" }, { "role": "assistant", "text": "Künstliche Intelligenz hilft Computern, Muster zu erkennen und Aufgaben zu lösen. Ein Beispiel ist eine App, die Fotos nach Gegenständen sortiert." }, { "role": "user", "text": "Erkläre deine letzte Antwort mit einem einfacheren Beispiel." }] },
+    { "id": "de-07", "turns": [{ "role": "user", "text": "Nenne drei Vor- und Nachteile künstlicher Intelligenz." }] },
+    { "id": "de-08", "turns": [{ "role": "user", "text": "Schreibe eine kurze, sachliche Zusammenfassung über erneuerbare Energien." }] }
+  ]
+}

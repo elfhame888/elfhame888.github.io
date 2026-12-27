@@ -9,6 +9,9 @@ FUNKTIONEN
 - Lokaler Gesprächskontext und Notizen im Speicher dieses Browsers
 - Als PWA zum iPhone-Home-Bildschirm hinzufügbar
 
+LOKALES SPRACHMODELL
+J.A.R.V.I.S. verwendet Qwen3-1.7B-q4f16_1-MLC über die fest angeheftete WebLLM-Version 0.2.89. Das Modell wird lokal im Browser ausgeführt; Antworten werden nicht an eine KI-API gesendet. Für die App ist ein Kontextfenster von 2048 Tokens eingestellt. WebLLM führt für dieses Modell einen geschätzten Grafikspeicherbedarf von rund 2,0 GB bei der registrierten Standardkonfiguration auf. Das ist ein Upstream-Schätzwert, keine Messung des iPhone-RAM-Verbrauchs. Die App verwirft erkannte auffällige Wortwiederholungen und versucht einmal neu. Diese Prüfung erkennt weder alle Grammatikfehler noch falsche Inhalte.
+
 KOSTEN UND DATEN
 Die Anwendung verwendet keine kostenpflichtige KI-API und benötigt keinen KI-API-Schlüssel. Das Modell wird beim ersten Laden aus dem Internet geladen und rechnet anschließend auf dem Gerät. Der Browser muss WebGPU unterstützen und genügend Grafikspeicher haben. Der Modell-Download liegt je nach Modell bei mehreren hundert MB. Antworten des kleinen Modells können ungenau sein.
 
@@ -36,4 +39,4 @@ DATEIEN
 - sw.js: Offline-Cache
 - icon.svg: App-Symbol
 
-Das Projekt ist eine statische Web-App. Service Worker und PWA-Installation benötigen HTTPS, z. B. GitHub Pages.
+Das Projekt ist eine statische Web-App. Service Worker und PWA-Installation benötigen HTTPS, z. B. GitHub Pages. Der automatisierte Sprachqualitätstest ist ein Fragenkatalog und führt das Sprachmodell nicht aus. Eine tatsächliche Bewertung von Grammatik, Verständlichkeit, Richtigkeit und Kontext muss auf einem Gerät mit WebGPU separat erfolgen. Auch Qwen3 1.7B kann fehlerhafte oder ungenaue Antworten geben; iPhone-14-Tauglichkeit und Sprachqualität dieser Modellversion sind erst nach einem echten Safari-Test bestätigt.

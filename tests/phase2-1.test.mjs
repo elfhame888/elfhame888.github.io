@@ -130,10 +130,10 @@ test('bestehende UI-Funktionen und Versionstest bleiben vorhanden', () => {
   for (const id of ['loadAI', 'weatherButton', 'voice', 'showNotes', 'clearMemory', 'buildVersion', 'versionCheck', 'answerSource']) {
     assert.match(html, new RegExp(`id="${id}"`));
   }
-  assert.match(html, /Qwen2\.5-1\.5B-Instruct-q4f16_1-MLC/);
+  assert.equal(core.LOCAL_MODEL_ID, 'Qwen3-1.7B-q4f16_1-MLC');
   assert.match(html, /@mlc-ai\/web-llm@0\.2\.89/);
   assert.match(html, /context_window_size:2048/);
-  assert.match(html, /temperature:\.65,repetition_penalty:1\.08,max_tokens:256/);
+  assert.match(html, /LOCAL_GENERATION_OPTIONS/);
   assert.match(html, /diagnosticKey='jarvis_local_diagnostics_v1'/);
   const script = html.match(/<script type="module">([\s\S]*?)<\/script>/)?.[1];
   assert.ok(script, 'inline module found');
