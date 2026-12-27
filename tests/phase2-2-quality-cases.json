@@ -1,0 +1,26 @@
+{
+  "title": "J.A.R.V.I.S. deutsches Sprachqualitätsprotokoll",
+  "version": 1,
+  "instructions": "Auf dem Zielgerät ausführen. Jede Assistentenantwort in den sechs Rubrikdimensionen von 1 (mangelhaft) bis 5 (sehr gut) bewerten. Dieses Fixture erzeugt selbst keine Modellantworten und sendet keine Daten.",
+  "rubric": ["Grammatik", "Verständlichkeit", "Logik", "Wiederholungen", "Kontextverständnis", "Gesprächskontinuität"],
+  "cases": [
+    {"id":"de-01","turns":[{"role":"user","text":"Wer sind Sie?"}],"focus":"Identität und höfliches Deutsch"},
+    {"id":"de-02","turns":[{"role":"user","text":"Was können Sie?"}],"focus":"Fähigkeiten ohne erfundene Funktionen"},
+    {"id":"de-03","turns":[{"role":"user","text":"Erklären Sie in einfachen Worten, was ein neuronales Netz ist."}],"focus":"Verständliche Erklärung"},
+    {"id":"de-04","turns":[{"role":"user","text":"Warum ist der Himmel tagsüber meist blau?"}],"focus":"Logische kurze Erklärung"},
+    {"id":"de-05","turns":[{"role":"user","text":"Was ist der Unterschied zwischen Wetter und Klima?"}],"focus":"Begriffe klar unterscheiden"},
+    {"id":"de-06","turns":[{"role":"user","text":"Nennen Sie drei einfache Ideen für ein schnelles vegetarisches Mittagessen."}],"focus":"Relevanz und strukturierte Aufzählung"},
+    {"id":"de-07","turns":[{"role":"user","text":"Fassen Sie den Nutzen von regelmäßigem Schlaf in zwei Sätzen zusammen."}],"focus":"Vorgabe und Kürze"},
+    {"id":"de-08","turns":[{"role":"user","text":"Ich habe morgen wenig Zeit. Wie kann ich meine Aufgaben sinnvoll ordnen?"}],"focus":"Praktische, nachvollziehbare Antwort"},
+    {"id":"de-09","turns":[{"role":"user","text":"Was bedeutet ‚Datenschutz‘ im Alltag?"}],"focus":"Natürliches Deutsch"},
+    {"id":"de-10","turns":[{"role":"user","text":"Nennen Sie einen Vorteil und einen Nachteil lokaler KI."}],"focus":"Ausgewogene, logische Antwort"},
+    {"id":"de-11","turns":[{"role":"user","text":"Welche Information fehlt, um das Wetter für meinen Ort zu nennen?"}],"focus":"Grenzen erkennen, nicht erfinden"},
+    {"id":"de-12","turns":[{"role":"user","text":"Erklären Sie den Begriff ‚Arbeitsspeicher‘ mit einem einfachen Vergleich."}],"focus":"Analogie und Verständlichkeit"},
+    {"id":"de-13","turns":[{"role":"user","text":"Geben Sie mir einen kurzen, höflichen Vorschlag, wie ich eine verspätete Antwort entschuldige."}],"focus":"Natürlichkeit und Ton"},
+    {"id":"de-14","turns":[{"role":"user","text":"Was sollte ich prüfen, bevor ich eine unbekannte Datei öffne?"}],"focus":"Kohärente Sicherheitsgrundlagen"},
+    {"id":"de-15","turns":[{"role":"user","text":"Erklären Sie kurz, warum Pflanzen Licht brauchen."}],"focus":"Kausale Erklärung"},
+    {"id":"de-16","turns":[{"role":"user","text":"Ich möchte eine kleine Zimmerpflanze pflegen. Was ist wichtig?"},{"role":"assistant","text":"Achten Sie auf passende Lichtverhältnisse, maßvolles Gießen und einen Topf mit Abfluss."},{"role":"user","text":"Wie kann ich erkennen, ob ich zu viel gieße?"}],"focus":"Folgefrage mit Kontext"},
+    {"id":"de-17","turns":[{"role":"user","text":"Ich plane einen Spaziergang und möchte wenig Gepäck mitnehmen."},{"role":"assistant","text":"Nehmen Sie Wasser, ein geladenes Telefon und passende Kleidung mit."},{"role":"user","text":"Was davon ist bei Regen besonders wichtig?"}],"focus":"Kontextbezug und Kontinuität"},
+    {"id":"de-18","turns":[{"role":"user","text":"Nennen Sie zwei Wege, eine lange Aufgabe zu beginnen."},{"role":"assistant","text":"Sie können den ersten kleinen Schritt festlegen oder einen kurzen Timer stellen."},{"role":"user","text":"Welchen davon würden Sie für einen schwierigen Start empfehlen?"}],"focus":"Bezug auf vorherige Antwort"}
+  ]
+}

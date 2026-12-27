@@ -11,8 +11,9 @@
       .normalize('NFD')
       .replace(/[\u0300-\u036f]/g, '')
       .replace(/ß/g, 'ss')
+      .replace(/\./g, '')
       .trim()
-      .replace(/[¿¡?!.:,;]+$/g, '')
+      .replace(/[¿¡?!:,;]+$/g, '')
       .replace(/\s+/g, ' ')
       .trim();
   }
@@ -22,8 +23,10 @@
     const questions = new Set([
       'wer bist du', 'wer sind sie', 'was bist du', 'was sind sie',
       'wer oder was bist du', 'wie heisst du', 'wie heissen sie',
-      'wie heisst ihr name', 'wie ist ihr name', 'was kannst du',
-      'was koennen sie', 'was konnen sie', 'was koennen sie tun', 'was konnen sie tun', 'was kannst du tun'
+      'wie heisst ihr name', 'wie ist ihr name', 'wie heisst jarvis',
+      'wie heissen sie', 'was ist jarvis', 'was ist jarvis eigentlich',
+      'was kannst du', 'was koennen sie', 'was konnen sie',
+      'was koennen sie tun', 'was konnen sie tun', 'was kannst du tun'
     ]);
     if (!questions.has(text)) return null;
     return 'Ich bin J.A.R.V.I.S., Ihr persönlicher Assistent. Ich kann Fragen beantworten und Sie bei Datum, Uhrzeit, Wetter und Notizen unterstützen. Für freie Gespräche nutze ich ein lokales Sprachmodell auf diesem Gerät.';
