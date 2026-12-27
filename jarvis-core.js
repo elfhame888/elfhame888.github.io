@@ -5,6 +5,44 @@
     return Math.ceil(String(value).length / 3);
   }
 
+  // Qwen3 1.7B Q4F16 is registered by the pinned WebLLM release. Its
+  // non-thinking mode avoids spending a short mobile response budget on a
+  // hidden reasoning trace. These values follow Qwen3's non-thinking guidance.
+  const LOCAL_MODEL_ID = 'Qwen3-1.7B-q4f16_1-MLC';
+  const LOCAL_GENERATION_OPTIONS = Object.freeze({
+    temperature: 0.7,
+    top_p: 0.8,
+    repetition_penalty: 1.0,
+    max_tokens: 256,
+    extra_body: Object.freeze({ enable_thinking: false })
+  });
+
+  function hasObviousRepetition(value) {
+    const words = String(value || '').toLocaleLowerCase('de-DE').match(/[\p{L}\p{N}]+/gu) || [];
+    if (words.length < 8) return false;
+    for (let size = 4; size <= Math.min(7, Math.floor(words.length / 2)); size++) {
+      for (let start = 0; start + size * 2 <= words.length; start++) {
+        const first = words.slice(start, start + size);
+        for (let next = start + size; next + size <= words.length; next++) {
+          const second = words.slice(next, next + size);
+          const matching = first.reduce((count, word, index) => count + (word === second[index] ? 1 : 0), 0);
+          if (matching >= size - 1 && first.some(word => word.length >= 6 && second.includes(word))) return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  async function generateWithRepetitionRetry(generate) {
+    const first = await generate();
+    if (!hasObviousRepetition(first)) return first;
+    const second = await generate();
+    if (!hasObviousRepetition(second)) return second;
+    const error = new Error('REPETITIVE_OUTPUT');
+    error.code = 'repetitive-output';
+    throw error;
+  }
+
   function isDisposedEngineError(error) {
     const message = String(error?.message || error || '');
     return /disposed|device.{0,16}lost|GPUDevice.*lost/i.test(message);
@@ -112,7 +150,7 @@
   const diagnosticEvents = new Set(['model-loaded', 'model-load-failed', 'answer-local', 'answer-generated', 'inference-tested', 'generation-failed', 'model-unavailable']);
   const answerEvents = new Set(['answer-local', 'answer-generated', 'model-unavailable']);
   const answerSources = new Set(['—', 'LOKAL: IDENTITÄT', 'LOKALER BEFEHL', 'QWEN', 'MODELL NICHT GELADEN']);
-  const diagnosticErrors = new Set(['', 'gpu-disposed', 'model-load-failed', 'generation-failed']);
+  const diagnosticErrors = new Set(['', 'gpu-disposed', 'model-load-failed', 'generation-failed', 'repetitive-output']);
 
   function normalizeDiagnostics(entries) {
     if (!Array.isArray(entries)) return [];
@@ -207,5 +245,5 @@
     return output;
   }
 
-  root.JarvisCore = Object.freeze({ estimateTokens, identifyIdentity, recentMessages, normalizeDiagnostics, appendDiagnostic, lastAnswerSource, inferenceStatus, appendExchange, fetchWeatherReply, isDisposedEngineError, createEngineLifecycle });
+  root.JarvisCore = Object.freeze({ estimateTokens, identifyIdentity, recentMessages, normalizeDiagnostics, appendDiagnostic, lastAnswerSource, inferenceStatus, appendExchange, fetchWeatherReply, isDisposedEngineError, createEngineLifecycle, LOCAL_MODEL_ID, LOCAL_GENERATION_OPTIONS, hasObviousRepetition, generateWithRepetitionRetry });
 })(globalThis);
