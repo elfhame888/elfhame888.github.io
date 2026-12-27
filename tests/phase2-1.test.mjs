@@ -9,6 +9,7 @@ require('../jarvis-core.js');
 const core = globalThis.JarvisCore;
 const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
 const sw = await readFile(new URL('../sw.js', import.meta.url), 'utf8');
+const workflow = await readFile(new URL('../.github/workflows/pages.yml', import.meta.url), 'utf8');
 
 test('identitätsfragen werden lokal erkannt', () => {
   for (const q of ['Wer sind Sie?', 'Wer bist du?', 'Wie heißen Sie?', 'Wie heissen Sie?', 'Wie heißt du?', 'Was können Sie?', 'Was kannst du?', '  WAS   KÖNNEN SIE! ']) {
@@ -53,4 +54,13 @@ test('bestehende UI-Funktionen und Versionstest bleiben vorhanden', () => {
   const script = html.match(/<script type="module">([\s\S]*?)<\/script>/)?.[1];
   assert.ok(script, 'inline module found');
   new vm.Script(script, { filename: 'index-inline-module.js' });
+});
+
+test('GitHub Pages deployt nur Pushes auf main und manuelle Läufe von main', () => {
+  assert.match(workflow, /pull_request:\s*\n\s*branches: \[main\]/);
+  assert.match(workflow, /push:\s*\n\s*branches: \[main\]/);
+  assert.match(workflow, /workflow_dispatch:/);
+  assert.match(workflow, /if: github\.ref == 'refs\/heads\/main' && github\.event_name != 'pull_request' && \(github\.event_name == 'push' \|\| github\.event_name == 'workflow_dispatch'\)/);
+  assert.match(workflow, /permissions:\s*\n\s*contents: read\s*\n\s*pages: write\s*\n\s*id-token: write/);
+  assert.doesNotMatch(workflow.slice(0, workflow.indexOf('jobs:')), /pages: write|id-token: write/);
 });
