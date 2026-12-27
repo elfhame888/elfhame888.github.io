@@ -111,7 +111,7 @@
 
   const diagnosticEvents = new Set(['model-loaded', 'model-load-failed', 'answer-local', 'answer-generated', 'inference-tested', 'generation-failed', 'model-unavailable']);
   const answerEvents = new Set(['answer-local', 'answer-generated', 'model-unavailable']);
-  const answerSources = new Set(['—', 'LOKAL: IDENTITÄT', 'LOKALER BEFEHL', 'QWEN', 'MODELL NICHT GELADEN']);
+  const answerSources = new Set(['—', 'LOKAL: IDENTITÄT', 'LOKALER BEFEHL', 'QWEN', 'WINDOWS: OLLAMA', 'MODELL NICHT GELADEN']);
   const diagnosticErrors = new Set(['', 'gpu-disposed', 'model-load-failed', 'generation-failed']);
 
   function normalizeDiagnostics(entries) {
