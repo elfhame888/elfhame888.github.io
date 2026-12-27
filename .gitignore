@@ -1,0 +1,6 @@
+server/local/
+server/**/*.pem
+server/**/*.key
+server/**/*.pfx
+server/**/*.cer
+server/**/*.crt
